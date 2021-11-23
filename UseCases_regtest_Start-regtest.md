@@ -103,7 +103,3 @@ $ bytz-cli -regtest=1 generate 300
 * A chain with 300 blocks.
   * Entered PoS phase
   * Moved past the TokenStart block height 
-
-**Related use cases**:
-
-- Case "Install and configure new client"
