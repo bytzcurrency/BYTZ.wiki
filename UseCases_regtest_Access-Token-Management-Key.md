@@ -19,7 +19,7 @@ Token Management Transactions demonstrate that they are performed by somebody wi
 
 **Preconditions**: 
 
-- A running node (See e.g. Case "[Start Regtest](UseCases_regtest_Start-regtest.md)")
+- A running node (See e.g. Case "[Start Regtest](UseCases_regtest_Start-regtest)")
 - The network (Mainnet, Testnet or Regtest) should be past the TokenStart block height
 - The network has not yet switched to the use of the Magic Token
 
