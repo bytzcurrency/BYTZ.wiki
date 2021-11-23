@@ -104,7 +104,7 @@ For example:
 
 # Update the server:
 
-Run the following two commands. 
+Run the following two commands.
 
 `sudo apt update`
 

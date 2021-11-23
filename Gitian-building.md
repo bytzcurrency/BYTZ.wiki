@@ -1,8 +1,3 @@
-
-gitian building
- 
-    
-Edit mode:  
 Gitian building
 ================
 
@@ -43,24 +38,24 @@ Alternatively, you can install one of the supported operating systems in a virtu
 
 Any kind of virtualization can be used, for example:
 - [VirtualBox](https://www.virtualbox.org/) (covered by this guide)
+- [VMWare](https://www.vmware.com) (covered by this guide)
 - [KVM](http://www.linux-kvm.org/page/Main_Page)
 - [LXC](https://linuxcontainers.org/), see also [Gitian host docker container](https://github.com/gdm85/tenku/tree/master/docker/gitian-bitcoin-host/README.md).
 
 Please refer to the following documents to set up the operating systems and Gitian.
 
-|                                    | Debian/Ubuntu                                                                              | Fedora                                                                                |
-| ---------------------------------: | :----------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------ |
-| Setup virtual machine (Virtualbox) | [Create Debian 8 VirtualBox](./gitian-building/gitian-building-create-vm-debian.md)        | [Create Fedora VirtualBox](./gitian-building/gitian-building-create-vm-fedora.md)     |
-| Setup virtual machine (VMWare)     | [Create Debian 8 VMWare](./gitian-building/gitian-building-create-vm-debian-vmware.md)     | [Create Fedora VMWare](./gitian-building/gitian-building-create-vm-fedora-vmware.md)  |
-| Setup Gitian                       | [Setup Gitian on Debian 8 (build for bionic)](./gitian-building/gitian-building-setup-gitian-debian.md)       | [Setup Gitian on Fedora](./gitian-building/gitian-building-setup-gitian-fedora.md)    |
-|                                    | [Setup Gitian on Ubuntu 18.04.1 (build for bionic)](./gitian-building/gitian-building-setup-gitian-ubuntu.md) |                                                                                       |
+|                                    | Debian/Ubuntu                                                                            |
+| :--------------------------------- | :--------------------------------------------------------------------------------------- |
+| Setup virtual machine (Virtualbox) | [Create Debian 11 VirtualBox](gitian-building-create-vm-debian)                          |
+| Setup virtual machine (VMWare)     | [Create Debian 11 VMWare](gitian-building-create-vm-debian-vmware)     
+|                                    | [Setup Gitian on Ubuntu 18.04.1 (build for bionic)](gitian-building-setup-gitian-ubuntu) |
 
 ## Getting and building the inputs
 
 At this point you have two options, you can either use the automated script (found in [https://github.com/bytzcurrency/bytz/blob/develop/contrib/gitian-build.py](https://github.com/bytzcurrency/bytz/blob/develop/contrib/gitian-build.py), only works in Debian/Ubuntu) or you could manually do everything by following this guide.
 If you are using the automated script, then run it with the `-S switch` `contrib/gitian-build.py -S`. Afterwards, run it with the `--build` command (example: `contrib/gitian-build.py -b <signer> 3.1.0`). Otherwise ignore this.
 
-Follow the instructions in [https://github.com/bytzcurrency/bytz/blob/develop/doc/release-process.md](https://github.com/bytzcurrency/bytz/blob/develop//doc/release-process.md#fetch-and-create-inputs-first-time-or-when-dependency-versions-change)
+Follow the instructions in [release-process.md](release-process#fetch-and-create-inputs-first-time-or-when-dependency-versions-change)
 in the bytz repository under 'Fetch and create inputs' to install sources which require
 manual intervention. Also optionally follow the next step: 'Seed the Gitian sources cache
 and offline git repositories' which will fetch the remaining files required for building
@@ -70,7 +65,7 @@ offline.
 
 
 To build Bytz Core (for Linux, OS X and Windows) just follow the steps under 'perform
-Gitian builds' in [https://github.com/bytzcurrency/bytz/blob/develop/doc/release-process.md](https://github.com/bytzcurrency/bytz/blob/develop/doc/release-process.md#setup-and-perform-gitian-builds) in the Bytz repository.
+Gitian builds' in [release-process.md](release-process#setup-and-perform-gitian-builds).
 
 This may take some time as it will build all the dependencies needed for each descriptor.
 These dependencies will be cached after a successful build to avoid rebuilding them when possible.
@@ -140,6 +135,8 @@ So, if you use LXC:
 ```bash
 export PATH="$PATH":/path/to/gitian-builder/libexec
 export USE_LXC=1
+export LXC_BRIDGE="lxcbr0"
+
 cd /path/to/gitian-builder
 ./libexec/make-clean-vm --suite bionic --arch amd64
 

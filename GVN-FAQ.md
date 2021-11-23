@@ -1,0 +1,4 @@
+### What is a GVN?
+Guardian Validator Nodes (GVNs) replace masternodes and are owned and operated by enterprise partners positioned to contribute to BYTZ's continued success. GVNs will have a significant impact on security, exercise voting power to safeguard network health, and facilitate future BYTZ adoption.
+### How do they work?
+The BYTZ organization will designate 100 masternodes through 20 GVN operators, to be announced quarterly. On BYTZ's new GVN system, the GVN list is derived entirely from information found on-chain. New GVNs are added by new special transactions called “Provider Registration Transactions” (abbreviated as ProRegTx). A ProRegTx includes a 10,000,000 BYTZ collateral payment in a single transaction AND 1 GVT.credit token which is burned on creation. GVNs are only removed by spending the collateral.
